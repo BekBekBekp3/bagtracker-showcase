@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "claimedresell lager-sync",
+  "version": "1.0",
+  "description": "Læser dine køb på Marketplaces profilside, mens du er logget ind, og lægger dem på lageret på dashboard.example.",
+  "host_permissions": ["https://dashboard.example/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://marketplace.example/en/profile*"],
+      "js": ["mp_profile.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

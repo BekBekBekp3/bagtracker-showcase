@@ -1,0 +1,15 @@
+[Unit]
+Description=Marketplace scraper
+After=network-online.target mariadb.service
+Wants=network-online.target
+
+[Service]
+User=bagtracker
+WorkingDirectory=/home/bagtracker/bagtracker/scraper
+EnvironmentFile=/home/bagtracker/bagtracker/.env
+ExecStart=/home/bagtracker/bagtracker/.venv/bin/python marketplace_monitor.py
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

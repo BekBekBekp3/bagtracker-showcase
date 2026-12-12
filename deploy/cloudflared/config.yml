@@ -1,0 +1,7 @@
+tunnel: 00000000-0000-0000-0000-000000000000
+credentials-file: /home/bagtracker/.cloudflared/00000000-0000-0000-0000-000000000000.json
+
+ingress:
+  - hostname: dashboard.example
+    service: http://localhost:80
+  - service: http_status:404

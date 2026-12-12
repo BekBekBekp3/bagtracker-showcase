@@ -1,0 +1,19 @@
+# systemd user service for the sniper on SniperPi.
+# Install: ~/.config/systemd/user/mpsniper.service, then
+#   systemctl --user daemon-reload && systemctl --user enable --now mpsniper
+# Starts with the desktop session (bids open a visible Chromium on the screen).
+# Log: journalctl --user -u mpsniper -f
+[Unit]
+Description=Marketplace sniper
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/bagtracker/sniper
+ExecStart=/usr/bin/python3 -u sniper.py
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=%h/.Xauthority
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target

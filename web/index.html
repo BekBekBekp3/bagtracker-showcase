@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
+  <title>claimedresell | Designer Handbags & Vintage Finds</title>
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="primary-navbar">
+      <a class="logo" href="index.html">claimedresell</a>
+      <ul class="navbar-wrapper" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.php">All items</a></li>
+        <li><a href="profil.php">Profil</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Designer resale from Japan</span>
+        <h1>Luxury handbags curated for European collectors.</h1>
+        <p>claimedresell connects exclusive Japanese drops with buyers in Europe. Discover authentic designer and vintage handbags before they land on mainstream resale sites.</p>
+        <div class="hero-actions">
+          <a href="index.php" class="btn btn-primary">Browse new arrivals</a>
+          <a href="#about" class="btn btn-secondary">Our story</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <span>New arrival</span>
+          <h2>Iconic leather bags</h2>
+          <p>High-end Japanese listings, carefully selected and shipped quickly to Europe.</p>
+        </div>
+        <div class="hero-decor"></div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="section-header">
+        <span>Featured service</span>
+        <h2>Designer handbags with a vintage soul.</h2>
+      </div>
+      <p>We search Japan’s best marketplaces for rare designer and vintage handbags, then bring them to Europe with transparent pricing and premium support.</p>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h3>Authentic curation</h3>
+          <p>Every bag is selected for quality, style, and resale value.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Luxury brands</h3>
+          <p>Chanel, Louis Vuitton, Gucci, Prada and sought-after vintage pieces.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Fast logistics</h3>
+          <p>Reliable shipping from Japan to Europe, with a resale-ready experience.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="showcase">
+      <div class="showcase-card">
+        <span>Most wanted</span>
+        <h3>Discover rare finds from Japanese sellers.</h3>
+        <p>Get first access to high-demand pieces, limited drops, and vintage bags that rarely appear outside Japan.</p>
+        <a href="index.php" class="btn btn-outline">See all items</a>
+      </div>
+      <div class="showcase-decor">
+        <div class="decor-block decor-block-large"></div>
+        <div class="decor-block decor-block-small"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>claimedresell © 2026</p>
+    <p>Designer handbags • Luxury vintage • Japan to Europe</p>
+  </footer>
+  <script>
+    fetch('nav.php?active=index.html', { credentials: 'same-origin' })
+      .then(r => r.ok ? r.text() : Promise.reject())
+      .then(html => { document.getElementById('nav-links').innerHTML = html; })
+      .catch(() => {});
+  </script>
+</body>
+
+</html>

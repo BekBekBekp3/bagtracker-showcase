@@ -1,0 +1,38 @@
+﻿# Secrets
+.env
+*.pem
+*.key
+deploy/cloudflared/*.json
+
+# Runtime data
+seen_items.json
+*.log
+logs/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Browser profile (login cookies)
+*profile*/
+user-data*/
+browser*/
+
+# Misc
+.vscode/
+*.swp
+
+# Browser cookie databases
+Cookies*
+*.db
+*.sqlite
+
+# Files holding live credentials / session cookies
+sniper/cookies.json
+sniper/session.json
+sniper/proxies.txt
+
+# Snipe list lives on the server in /var/lib/mpsniper
+sniper/snipe_list.json

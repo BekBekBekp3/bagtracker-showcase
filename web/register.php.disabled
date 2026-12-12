@@ -1,0 +1,82 @@
+<?php
+require_once 'db.php';
+$error = '';
+$success = '';
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $username = $_POST['username'] ?? '';
+    $password = $_POST['password'] ?? '';
+
+    if (strlen($username) < 6) {
+        $error = 'Username must be at least 6 characters.';
+    } elseif (strlen($password) < 6 || strpos($password, $username) !== false || !preg_match('/[A-Z]/', $password) || !preg_match('/[0-9]/', $password)) {
+        $error = 'Password must be at least 6 characters and contain an uppercase letter and a number.';
+    } else {
+        $hashed = password_hash($password, PASSWORD_DEFAULT);
+        $stms = $db->prepare("INSERT INTO users (username, password) VALUES (?, ?)");
+        $stms->bind_param('ss', $username, $hashed);
+        if ($stms->execute()) {
+            $success = 'User created successfully. You can now log in.';
+        } else {
+            $error = 'Error creating user. Please try again.';
+        }
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
+    <title>Register | claimedresell</title>
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="primary-navbar">
+            <a class="logo" href="index.html">claimedresell</a>
+            <ul class="navbar-wrapper">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.php">All items</a></li>
+                <li><a href="login.php">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="auth-page">
+        <div class="auth-card">
+            <span class="eyebrow">Create your account</span>
+            <h1>Start tracking high-end Japanese handbags.</h1>
+            <?php if ($error): ?>
+                <div class="alert error"><?php echo htmlspecialchars($error); ?></div>
+            <?php endif; ?>
+            <?php if ($success): ?>
+                <div class="alert success"><?php echo htmlspecialchars($success); ?></div>
+            <?php endif; ?>
+
+            <form method="POST" class="auth-form">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Enter your username">
+
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter a strong password">
+
+                <button type="submit" class="btn btn-primary">Create account</button>
+            </form>
+
+            <p class="page-note">Already have an account? <a href="login.php">Log in</a>.</p>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>claimedresell © 2026</p>
+    </footer>
+</body>
+
+</html>
